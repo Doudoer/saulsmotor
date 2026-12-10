@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Capturas y artefactos de verificación/scraping
+shots/
+raw/
+vibe_images/
+about.html
+contact.html
+detail.html
+inventory.html
+logo.png
+
+# Base de datos de leads y datos intermedios del scraping
+data/leads.db
+data/leads.db-*
+data/details/
+data/list.json
+
+.env
+.env.*
