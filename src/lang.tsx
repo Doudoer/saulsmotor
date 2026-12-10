@@ -7,7 +7,9 @@ const LangContext = createContext<Ctx>({ lang: 'es', setLang: () => {}, t: copy.
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
     const saved = localStorage.getItem('sauls-lang');
-    return saved === 'en' ? 'en' : 'es';
+    if (saved === 'en' || saved === 'es') return saved;
+    const device = navigator.languages?.[0] || navigator.language || '';
+    return /^en\b/i.test(device) ? 'en' : 'es';
   });
   useEffect(() => {
     localStorage.setItem('sauls-lang', lang);
